@@ -1,0 +1,10 @@
+---
+extends: default
+
+rules:
+  # GitHub Actions 的 `uses: owner/repo@<full sha>` 天然超过 80 列
+  line-length:
+    max: 120
+  # 工作流里的顶层键就是 `on:`，不是布尔值
+  truthy:
+    check-keys: false

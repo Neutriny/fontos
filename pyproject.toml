@@ -6,7 +6,9 @@ readme = "README.md"
 authors = [
     { name = "Neutriny", email = "neutriny@yeah.net" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "fonttools>=4.38",
 ]
@@ -14,14 +16,25 @@ keywords = ["fonts", "font-family", "fonttools", "tkinter"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Topic :: Multimedia :: Graphics :: Fonts",
     "Typing :: Typed",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Neutriny/fontos"
+Repository = "https://github.com/Neutriny/fontos"
+Issues = "https://github.com/Neutriny/fontos/issues"
+Changelog = "https://github.com/Neutriny/fontos/releases"
+
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "ruff>=0.17",
 ]
 
 [build-system]
@@ -30,7 +43,3 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[[tool.uv.index]]
-url = "https://mirrors.ustc.edu.cn/pypi/simple"
-default = true
