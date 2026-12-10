@@ -1,0 +1,36 @@
+[project]
+name = "fontos"
+version = "0.1.0"
+description = "List installed font families, either via Tk or straight from font files' name tables."
+readme = "README.md"
+authors = [
+    { name = "Neutriny", email = "neutriny@yeah.net" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fonttools>=4.38",
+]
+keywords = ["fonts", "font-family", "fonttools", "tkinter"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics :: Fonts",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.uv.index]]
+url = "https://mirrors.ustc.edu.cn/pypi/simple"
+default = true
