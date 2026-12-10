@@ -38,7 +38,8 @@ def fol() -> list[str]:
     家族名，例如 CJK 字体常被拆成 ``Family`` / ``Family Black`` 等多个条目。
 
     Tk 需要可用的图形会话，因此在无显示器的环境（如无 X11 的容器）会抛出
-    :class:`tkinter.TclError`；Tk 的调用需在主线程中进行。
+    :class:`tkinter.TclError`；解释器未提供 ``tkinter`` 模块时抛 :class:`ImportError`。
+    Tk 的调用需在主线程中进行。
 
     Returns:
         按字典序排序的字体家族名列表。
@@ -114,6 +115,8 @@ def _iter_font_paths() -> Iterator[Path]:
             for filename in filenames:
                 path = Path(root) / filename
                 if path.suffix.lower() not in _FONT_SUFFIXES:
+                    continue
+                if not path.is_file():  # 悬空符号链接等：并非真实字体文件
                     continue
                 try:
                     key = path.resolve()

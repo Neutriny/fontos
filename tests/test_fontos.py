@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-import tkinter
+try:  # 部分精简发行版不带 tkinter，缺失时 fol 相关测试跳过而不是整模块收集失败
+    import tkinter
+except ImportError:  # pragma: no cover - 取决于运行环境
+    tkinter = None  # type: ignore[assignment]
 
 import pytest
 
@@ -85,9 +88,12 @@ def test_ffol_returns_sorted_unique_families() -> None:
 
 
 def test_fol_returns_sorted_unique_families() -> None:
+    if tkinter is None:
+        pytest.skip("tkinter 不可用")
+
     try:
         families = fontos.fol()
-    except tkinter.TclError as exc:  # 无图形会话（headless CI）
+    except (tkinter.TclError, ImportError) as exc:  # 无图形会话（headless CI）/ 缺 Tk
         pytest.skip(f"Tk 不可用: {exc}")
 
     assert families
