@@ -26,6 +26,8 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen --group dev --no-install-project
       - run: uv run ruff check --output-format=github src tests
+      # 元数据有问题时 PyPI 只在上传阶段返回 400，这里提前拦住
+      - run: uv run --no-sync pytest -q tests/test_packaging.py
 
   test:
     name: test (${{ matrix.os }}, ${{ matrix.python }})
